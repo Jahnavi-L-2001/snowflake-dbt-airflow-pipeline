@@ -50,9 +50,37 @@ The DAG runs daily with 2 retries per task and `max_active_runs=1` to prevent ov
 
 ![SCD2 demo](docs/scd2_demo.png)
 
+## Cortex Analyst (natural-language questions on the star schema)
+
+Cortex Analyst answers plain-English questions about the dbt gold tables (`fct_orders`, `dim_category`) by generating SQL from a semantic model.
+
+**How it fits together**
+
+dbt builds and tests the gold tables -> `cortex/semantic_model.yaml` describes them (measures, dimensions, join) -> Cortex Analyst reads the YAML from a Snowflake stage and writes SQL.
+
+**Semantic model** (`cortex/semantic_model.yaml`)
+- Tables: `fct_orders`, `dim_category`
+- Measures: total sales (INR and USD), order count
+- Time dimension: order date
+- Relationship: `fct_orders` to `dim_category` on `category_key` (many-to-one)
+
+**Sample questions**
+
+| Question | Result |
+|---|---|
+| What is the total sales in USD? | [your number] |
+| Total sales in USD by category | [top category and value] |
+
+**Validation:** I compared the generated SQL results with hand-written SQL, and the numbers match.
+
+**Screenshots:** see `docs/cortex_analyst_*.png`.
+
+**What I learned:** the fact table only stores a category key, so Analyst could not answer "by category" until I added `dim_category` and the relationship to the semantic model.
+
+**Not included:** Cortex Search. The Snowflake trial account blocks the AI embedding functions it needs.
 ## Tech stack
 
-Snowflake, dbt Core, Apache Airflow, Docker, Astro CLI, Python, SQL, Git
+Snowflake, dbt Core, Apache Airflow, Docker, Astro CLI, Python, SQL, Git, Snowflake Cortex Analyst
 
 ## Security
 
