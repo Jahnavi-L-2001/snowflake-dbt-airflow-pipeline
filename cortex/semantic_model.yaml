@@ -1,0 +1,64 @@
+nname: sales_model
+description: Sales orders for a retail business
+tables:
+  - name: fct_orders
+    description: One row per customer order
+    base_table:
+      database: ANALYTICS_DB
+      schema: ANALYTICS
+      table: FCT_ORDERS
+    dimensions:
+      - name: category_key
+        description: Key that links each order to its product category
+        expr: CATEGORY_KEY
+        data_type: TEXT
+    time_dimensions:
+      - name: order_date
+        description: The date the order was placed
+        expr: ORDER_DATE
+        data_type: DATE
+    measures:
+      - name: total_sales_inr
+        description: Total sales amount in Indian rupees
+        expr: SUM(AMOUNT_INR)
+        data_type: NUMBER
+      - name: total_sales_usd
+        description: Total sales amount in US dollars
+        expr: SUM(AMOUNT_USD)
+        data_type: NUMBER
+      - name: order_count
+        description: Number of orders
+        expr: COUNT(DISTINCT ORDER_ID)
+        data_type: NUMBER
+
+  - name: dim_category
+    description: Product categories such as electronics, furniture and clothing
+    base_table:
+      database: ANALYTICS_DB
+      schema: ANALYTICS
+      table: DIM_CATEGORY
+    primary_key:
+      columns:
+        - category_key
+    dimensions:
+      - name: category_key
+        description: Unique key for each product category
+        expr: CATEGORY_KEY
+        data_type: TEXT
+      - name: category_name
+        description: Name of the product category
+        expr: CATEGORY_NAME
+        data_type: TEXT
+        synonyms:
+          - category
+          - product category
+
+relationships:
+  - name: orders_to_category
+    left_table: fct_orders
+    right_table: dim_category
+    relationship_columns:
+      - left_column: category_key
+        right_column: category_key
+    join_type: left_outer
+    relationship_type: many_to_one
