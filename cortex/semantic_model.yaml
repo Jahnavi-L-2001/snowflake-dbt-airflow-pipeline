@@ -1,0 +1,27 @@
+name: sales_model
+description: Sales orders for a retail business
+tables:
+  - name: fct_orders
+    description: One row per customer order
+    base_table:
+      database: ANALYTICS_DB
+      schema: ANALYTICS
+      table: FCT_ORDERS
+    time_dimensions:
+      - name: order_date
+        description: The date the order was placed
+        expr: ORDER_DATE
+        data_type: DATE
+    measures:
+      - name: total_sales_inr
+        description: Total sales amount in Indian rupees
+        expr: SUM(AMOUNT_INR)
+        data_type: NUMBER
+      - name: total_sales_usd
+        description: Total sales amount in US dollars
+        expr: SUM(AMOUNT_USD)
+        data_type: NUMBER
+      - name: order_count
+        description: Number of orders
+        expr: COUNT(DISTINCT ORDER_ID)
+        data_type: NUMBER
