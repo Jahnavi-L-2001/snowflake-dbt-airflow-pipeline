@@ -92,6 +92,7 @@ Sales by category (uses the join to dim_category):
 ![Sales by category](docs/cortex_analyst_category.png)
 
 ![Sales by category SQL](docs/cortex_analyst_category_sql.png)
+
 **What I learned:** the fact table only stores a category key, so Analyst could not answer "by category" until I added `dim_category` and the relationship to the semantic model.
 
 **Not included:** Cortex Search. The Snowflake trial account blocks the AI embedding functions it needs.
