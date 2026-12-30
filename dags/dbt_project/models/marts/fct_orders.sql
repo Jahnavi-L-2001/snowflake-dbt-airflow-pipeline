@@ -17,5 +17,5 @@ LEFT JOIN {{ ref('dim_customer') }} c
 LEFT JOIN {{ ref('dim_category') }} cat
     ON cat.category_name = UPPER(s.product_category)
 {% if is_incremental() %}
-WHERE s.order_date > (SELECT MAX(order_date) FROM {{ this }})
+WHERE s.order_date >= (SELECT DATEADD(day, -30, MAX(order_date)) FROM {{ this }})
 {% endif %}
