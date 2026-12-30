@@ -1,4 +1,4 @@
-{{ config(materialized='view', secure=true) }}
+{{ config(materialized='view', secure=true, copy_grants=true) }}
 
 SELECT
   parent_name,

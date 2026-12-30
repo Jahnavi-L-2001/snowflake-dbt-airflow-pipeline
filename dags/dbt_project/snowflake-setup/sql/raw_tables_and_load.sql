@@ -53,3 +53,8 @@ SELECT * FROM employee;
 SELECT * FROM family_raw;
 SELECT COUNT(*) FROM family_raw;
 SELECT * FROM orders;
+
+
+-- ingestion timestamp used by the MERGE load
+ALTER TABLE ANALYTICS_DB.RAW.ORDERS
+  ADD COLUMN IF NOT EXISTS loaded_at TIMESTAMP_NTZ;
