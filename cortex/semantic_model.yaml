@@ -1,4 +1,4 @@
-nname: sales_model
+name: sales_model
 description: Sales orders for a retail business
 tables:
   - name: fct_orders
