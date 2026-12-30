@@ -7,5 +7,5 @@ SELECT
     DAYOFWEEK(date_day) IN (0, 6) AS is_weekend
 FROM (
     SELECT DATEADD(day, SEQ4(), '2026-01-01'::date) AS date_day
-    FROM TABLE(GENERATOR(ROWCOUNT => 365))
+    FROM TABLE(GENERATOR(ROWCOUNT => 1461))
 )
