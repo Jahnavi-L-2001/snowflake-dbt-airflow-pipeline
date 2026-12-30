@@ -1,6 +1,7 @@
 import csv
 import json
 import os
+import logging
 import urllib.request
 from datetime import datetime, timedelta
 
@@ -30,6 +31,7 @@ START_DATE = "2026-09-01"
 # --------------------------------------------------
 
 def fetch_exchange_rates():
+
     url = f"https://api.frankfurter.dev/v1/{START_DATE}..?from=INR&to=USD"
 
     req = urllib.request.Request(
@@ -205,17 +207,34 @@ def dbt_cmd(command):
 
 
 # --------------------------------------------------
-# STEP 5: Airflow configuration
+# STEP 5: Failure alert callback (NEW)
+# --------------------------------------------------
+
+def alert_on_failure(context):
+
+    ti = context["task_instance"]
+
+    logging.error(
+        "PIPELINE ALERT: task=%s run=%s error=%s",
+        ti.task_id,
+        context["run_id"],
+        context.get("exception")
+    )
+
+
+# --------------------------------------------------
+# STEP 6: Airflow configuration 
 # --------------------------------------------------
 
 default_args = {
     "retries": 2,
-    "retry_delay": timedelta(minutes=2)
+    "retry_delay": timedelta(minutes=2),
+    "on_failure_callback": alert_on_failure,
 }
 
 
 # --------------------------------------------------
-# STEP 6: Define Airflow DAG
+# STEP 7: Define Airflow DAG
 # --------------------------------------------------
 
 with DAG(
